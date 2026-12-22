@@ -1,0 +1,3642 @@
+{
+ "3gp": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "7z": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "aac": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ac3": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "aif": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "aiff": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "amr": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "avi": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "avif": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "bmp": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "csv": {
+  "1": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "doc": {
+  "1": {
+   "convert": [
+    "doc.pdf",
+    "doc.docx",
+    "doc.odt",
+    "doc.rtf",
+    "doc.txt",
+    "doc.html"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "doc.pdf",
+    "doc.docx",
+    "doc.odt",
+    "doc.rtf",
+    "doc.txt",
+    "doc.html"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "docx": {
+  "1": {
+   "convert": [
+    "doc.pdf",
+    "doc.odt",
+    "doc.rtf",
+    "doc.txt",
+    "doc.html",
+    "doc.md"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "doc.pdf",
+    "doc.odt",
+    "doc.rtf",
+    "doc.txt",
+    "doc.html",
+    "doc.md"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "flac": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "flv": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "gif": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.ico",
+    "img.pdf",
+    "video.mp4",
+    "video.webm"
+   ],
+   "tools": [
+    "img.half",
+    "img.rotate",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.ico",
+    "img.pdf",
+    "video.mp4",
+    "video.webm"
+   ],
+   "tools": [
+    "img.half",
+    "img.rotate",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "gz": {
+  "1": {
+   "convert": [
+    "arch.extract"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "heic": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "heif": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "htm": {
+  "1": {
+   "convert": [
+    "text.pdf",
+    "html.txt",
+    "html.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "text.pdf",
+    "html.txt",
+    "html.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "html": {
+  "1": {
+   "convert": [
+    "text.pdf",
+    "html.txt",
+    "html.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "text.pdf",
+    "html.txt",
+    "html.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ico": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "jfif": {
+  "1": {
+   "convert": [
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "jpeg": {
+  "1": {
+   "convert": [
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "jpg": {
+  "1": {
+   "convert": [
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "m2ts": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "m4a": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "m4v": {
+  "1": {
+   "convert": [
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "markdown": {
+  "1": {
+   "convert": [
+    "text.pdf",
+    "text.html",
+    "text.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "text.pdf",
+    "text.html",
+    "text.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "md": {
+  "1": {
+   "convert": [
+    "text.pdf",
+    "text.html",
+    "text.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "text.pdf",
+    "text.html",
+    "text.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mkv": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mov": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mp3": {
+  "1": {
+   "convert": [
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mp4": {
+  "1": {
+   "convert": [
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mpeg": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mpg": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "mts": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "odp": {
+  "1": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ods": {
+  "1": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "odt": {
+  "1": {
+   "convert": [
+    "doc.pdf",
+    "doc.docx",
+    "doc.rtf",
+    "doc.txt",
+    "doc.html"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "doc.pdf",
+    "doc.docx",
+    "doc.rtf",
+    "doc.txt",
+    "doc.html"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "oga": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ogg": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "opus": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "pdf": {
+  "1": {
+   "convert": [
+    "pdf.png",
+    "pdf.jpg",
+    "pdf.docx",
+    "pdf.pptx",
+    "pdf.txt"
+   ],
+   "tools": [
+    "pdf.split",
+    "pdf.compress",
+    "pdf.rotate",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "pdf.png",
+    "pdf.jpg",
+    "pdf.docx",
+    "pdf.pptx",
+    "pdf.txt"
+   ],
+   "tools": [
+    "pdf.merge",
+    "pdf.split",
+    "pdf.compress",
+    "pdf.rotate",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "png": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "pps": {
+  "1": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ppsx": {
+  "1": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ppt": {
+  "1": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "slides.pdf",
+    "slides.pptx",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "pptx": {
+  "1": {
+   "convert": [
+    "slides.pdf",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "slides.pdf",
+    "slides.odp",
+    "slides.png",
+    "slides.jpg"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "rtf": {
+  "1": {
+   "convert": [
+    "doc.pdf",
+    "doc.docx",
+    "doc.odt",
+    "doc.txt",
+    "doc.html"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "doc.pdf",
+    "doc.docx",
+    "doc.odt",
+    "doc.txt",
+    "doc.html"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "srt": {
+  "1": {
+   "convert": [
+    "subs.vtt",
+    "subs.txt"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "subs.vtt",
+    "subs.txt"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "svg": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tar": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tar.bz2": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tar.gz": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tar.xz": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tgz": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.zip",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tif": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tiff": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.webp",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "ts": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "tsv": {
+  "1": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "txt": {
+  "1": {
+   "convert": [
+    "text.pdf",
+    "text.html",
+    "text.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "text.pdf",
+    "text.html",
+    "text.docx"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "vtt": {
+  "1": {
+   "convert": [
+    "subs.srt",
+    "subs.txt"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "subs.srt",
+    "subs.txt"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "wav": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff",
+    "audio.wma"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "webm": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.avi",
+    "video.wmv",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "webp": {
+  "1": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "img.jpg",
+    "img.png",
+    "img.avif",
+    "img.heic",
+    "img.bmp",
+    "img.tiff",
+    "img.gif",
+    "img.ico",
+    "img.pdf"
+   ],
+   "tools": [
+    "img.compress",
+    "img.half",
+    "img.rotate",
+    "img.strip",
+    "img.topdf",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "wma": {
+  "1": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "audio.mp3",
+    "audio.m4a",
+    "audio.wav",
+    "audio.flac",
+    "audio.ogg",
+    "audio.opus",
+    "audio.aiff"
+   ],
+   "tools": [
+    "audio.normalize",
+    "audio.mono",
+    "audio.compress",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "wmv": {
+  "1": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "video.mp4",
+    "video.mov",
+    "video.mkv",
+    "video.webm",
+    "video.avi",
+    "video.gif",
+    "video.audio.mp3",
+    "video.audio.m4a",
+    "video.audio.wav"
+   ],
+   "tools": [
+    "video.compress",
+    "video.720",
+    "video.mute",
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "xls": {
+  "1": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "xlsm": {
+  "1": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "sheet.xlsx",
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "xlsx": {
+  "1": {
+   "convert": [
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "sheet.csv",
+    "sheet.tsv",
+    "sheet.ods",
+    "sheet.pdf"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "xyz": {
+  "1": {
+   "convert": [],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ },
+ "zip": {
+  "1": {
+   "convert": [
+    "arch.extract",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal",
+    "act.rename"
+   ]
+  },
+  "2": {
+   "convert": [
+    "arch.extract",
+    "arch.tar.gz",
+    "arch.7z"
+   ],
+   "tools": [
+    "arch.packzip",
+    "arch.pack7z"
+   ],
+   "actions": [
+    "act.copypath",
+    "act.copyto",
+    "act.moveto",
+    "act.reveal",
+    "act.terminal"
+   ]
+  }
+ }
+}

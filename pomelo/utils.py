@@ -1,11 +1,15 @@
 import importlib.util
 import os
+import re
 import shutil
 import subprocess
 import sys
+import threading
 import time
 from functools import lru_cache
 from pathlib import Path
+
+from .tasks import claim
 
 IS_WIN = sys.platform == "win32"
 CREATE_NO_WINDOW = 0x08000000 if IS_WIN else 0
@@ -32,7 +36,7 @@ def stem(p) -> str:
 
 def unique_path(path, is_dir: bool = False) -> Path:
     path = Path(path)
-    if not path.exists():
+    if claim(path):
         return path
     if is_dir:
         base, suf = path.name, ""
@@ -42,7 +46,7 @@ def unique_path(path, is_dir: bool = False) -> Path:
     i = 1
     while True:
         cand = path.with_name(f"{base} ({i}){suf}")
-        if not cand.exists():
+        if claim(cand):
             return cand
         i += 1
 
@@ -53,19 +57,70 @@ def all_ext(files, exts) -> bool:
 
 # --- Procesos externos ---
 
-def run_cmd(cmd, cwd=None):
-    r = subprocess.run(
-        [str(c) for c in cmd], cwd=cwd, stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE, stderr=subprocess.PIPE, creationflags=CREATE_NO_WINDOW,
-    )
-    if r.returncode != 0:
-        lines = r.stderr.decode("utf-8", "replace").strip().splitlines()
-        raise RuntimeError("\n".join(lines[-4:]) or f"El proceso terminó con código {r.returncode}")
-    return r
+def _popen(cmd):
+    return subprocess.Popen([str(c) for c in cmd], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                            stderr=subprocess.PIPE, creationflags=CREATE_NO_WINDOW)
+
+
+def _fail(code, lines):
+    raise RuntimeError("\n".join(lines[-4:]) or f"El proceso terminó con código {code}")
+
+
+def run_cmd(cmd, ctx):
+    with _popen(cmd) as proc, ctx.task.process(proc):
+        _, err = proc.communicate()
+    ctx.task.check()
+    if proc.returncode != 0:
+        _fail(proc.returncode, err.decode("utf-8", "replace").strip().splitlines())
+
+
+_DURATION = re.compile(r"Duration: (\d+):(\d+):(\d+(?:\.\d+)?)")
+_LEVEL = re.compile(r"\[(?:error|fatal|panic)\] ")
+
+
+def run_ffmpeg(cmd, ctx=None):
+    """Ejecuta FFmpeg informando del avance: la duración sale por stderr y el tiempo procesado por stdout."""
+    if ctx is None:
+        from .registry import Context
+        ctx = Context({})
+    cmd = [cmd[0], "-loglevel", "level+info", "-nostats", "-progress", "pipe:1", *cmd[1:]]
+    errors, duration = [], [0.0]
+
+    def read_log(stream):
+        for raw in stream:
+            line = raw.decode("utf-8", "replace").rstrip()
+            if _LEVEL.search(line):
+                errors.append(_LEVEL.sub("", line))
+            elif not duration[0] and (m := _DURATION.search(line)):
+                duration[0] = int(m[1]) * 3600 + int(m[2]) * 60 + float(m[3])
+
+    with _popen(cmd) as proc, ctx.task.process(proc):
+        reader = threading.Thread(target=read_log, args=(proc.stderr,), daemon=True)
+        reader.start()
+        for raw in proc.stdout:
+            key, _, value = raw.decode("ascii", "replace").strip().partition("=")
+            if key == "out_time_us" and duration[0] and value.lstrip("-").isdigit():
+                ctx.task.step(ctx.index, max(0.0, min(0.99, int(value) / 1e6 / duration[0])))
+        proc.wait()
+        reader.join()
+    ctx.task.check()
+    if proc.returncode != 0:
+        _fail(proc.returncode, errors)
+
+
+def _bundled_ffmpeg():
+    # Se busca a mano porque imageio_ffmpeg ejecuta «ffmpeg -version» cada vez y retrasa el arranque
+    spec = importlib.util.find_spec("imageio_ffmpeg")
+    for folder in (spec.submodule_search_locations or ()) if spec else ():
+        for cand in sorted(Path(folder, "binaries").glob("ffmpeg*.exe" if IS_WIN else "ffmpeg*")):
+            return str(cand)
+    return None
 
 
 @lru_cache(maxsize=1)
 def ffmpeg_exe():
+    if found := os.environ.get("IMAGEIO_FFMPEG_EXE") or _bundled_ffmpeg():
+        return found
     try:
         import imageio_ffmpeg
         return imageio_ffmpeg.get_ffmpeg_exe()
@@ -162,6 +217,7 @@ def set_custom_soffice(path: str):
     soffice_exe(refresh=True)
 
 
+@lru_cache(maxsize=None)
 def has_module(name: str) -> bool:
     try:
         return importlib.util.find_spec(name) is not None

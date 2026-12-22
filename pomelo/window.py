@@ -9,6 +9,7 @@ from PySide6.QtWidgets import (QFileDialog, QGraphicsOpacityEffect, QHBoxLayout,
 from . import APP_NAME, kinds
 from .ui import icons, theme
 from .ui.theme import T, c
+from .tasks import CANCELLED
 from .ui.widgets import IconButton, Logo, Spinner, paint_tile
 from .utils import ffmpeg_exe, reveal_in_explorer, soffice_exe
 
@@ -225,10 +226,14 @@ def _ago(ts):
 
 
 class ActivityRow(QWidget):
+    cancel_requested = Signal()
+
     def __init__(self, op, files, parent=None):
         super().__init__(parent)
         self.op, self.files = op, [Path(f) for f in files]
         self.state = "running"
+        self.progress = 0.0
+        self.cancelling = False
         self.outputs, self.errors = [], []
         self.ts = time.time()
         self.group = op.group if op.group != "action" else kinds.group_for_files(self.files)
@@ -240,12 +245,28 @@ class ActivityRow(QWidget):
         self.open_btn = IconButton("external", "Mostrar en la carpeta", 32, 16, self)
         self.open_btn.clicked.connect(self.reveal)
         self.open_btn.hide()
+        self.cancel_btn = IconButton("x", "Cancelar", 32, 16, self)
+        self.cancel_btn.clicked.connect(self._cancel)
+        self.cancel_btn.setVisible(not op.main_thread)
+
+    def set_progress(self, value):
+        if self.state == "running":
+            self.progress = value
+            self.update()
+
+    def _cancel(self):
+        self.cancelling = True
+        self.cancel_btn.setEnabled(False)
+        self.update()
+        self.cancel_requested.emit()
 
     def finish(self, outputs, errors):
         self.outputs, self.errors = outputs, errors
-        self.state = "done" if outputs or not errors else "error"
+        cancelled = any(msg == CANCELLED for _, msg in errors)
+        self.state = "cancelled" if cancelled else "done" if outputs or not errors else "error"
         self.ts = time.time()
         self.spinner.hide()
+        self.cancel_btn.hide()
         self._layout_children()
         self.update()
 
@@ -253,9 +274,11 @@ class ActivityRow(QWidget):
         self._layout_children()
 
     def _layout_children(self):
-        self.spinner.move(self.width() - 34, (self.height() - 18) // 2)
+        self.cancel_btn.move(self.width() - 42, (self.height() - 32) // 2)
+        right = 34 if self.op.main_thread else 68
+        self.spinner.move(self.width() - right, (self.height() - 18) // 2)
         self.open_btn.move(self.width() - 42, (self.height() - 32) // 2)
-        self.open_btn.setVisible(self._hover and self.state == "done" and bool(self.outputs))
+        self.open_btn.setVisible(self._hover and self.state in ("done", "cancelled") and bool(self.outputs))
 
     def enterEvent(self, _e):
         self._hover = True
@@ -284,7 +307,12 @@ class ActivityRow(QWidget):
 
     def _subtitle(self):
         if self.state == "running":
-            return f"{self.op.label} · procesando…"
+            if self.cancelling:
+                return f"{self.op.label} · cancelando…"
+            return f"{self.op.label} · {self.progress:.0%}".replace("%", " %") if self.progress else f"{self.op.label} · procesando…"
+        if self.state == "cancelled":
+            n = len(self.outputs)
+            return CANCELLED + (f" · {n} {'archivo creado' if n == 1 else 'archivos creados'}" if n else "")
         if self.state == "error":
             msg = self.errors[0][1].splitlines()[0] if self.errors and self.errors[0][1] else "Error"
             return msg
@@ -302,7 +330,8 @@ class ActivityRow(QWidget):
         tile = QRectF(12, r.center().y() - 19, 38, 38)
         paint_tile(p, tile, self.group, 10)
         x = tile.right() + 14
-        right_pad = 52
+        running = self.state == "running"
+        right_pad = 84 if running else 52
         avail = self.width() - x - right_pad
         p.setFont(theme.font(10, QFont.Weight.DemiBold))
         fm = QFontMetrics(p.font())
@@ -314,8 +343,15 @@ class ActivityRow(QWidget):
         p.setPen(c("danger") if self.state == "error" else c("text2"))
         p.drawText(QRectF(x, r.top() + 31, avail, 18), Qt.AlignmentFlag.AlignVCenter,
                    fm.elidedText(self._subtitle(), Qt.TextElideMode.ElideRight, int(avail)))
+        if running and self.progress:
+            track = QRectF(x, r.bottom() - 5, avail, 3)
+            p.setPen(Qt.PenStyle.NoPen)
+            p.setBrush(c("border_strong"))
+            p.drawRoundedRect(track, 1.5, 1.5)
+            p.setBrush(c("text3") if self.cancelling else c("accent"))
+            p.drawRoundedRect(QRectF(x, track.top(), max(3.0, avail * self.progress), 3), 1.5, 1.5)
         if self.state != "running" and not self.open_btn.isVisible():
-            col = c("success") if self.state == "done" else c("danger")
+            col = {"done": c("success"), "cancelled": c("text3")}.get(self.state, c("danger"))
             bg = QColor(col)
             bg.setAlpha(36)
             cx = self.width() - 26
@@ -422,6 +458,7 @@ class MainWindow(QMainWindow):
     run_requested = Signal(object, list)
     settings_requested = Signal(str)
     picker_requested = Signal(list, QPoint)
+    cancel_requested = Signal(int)
 
     def __init__(self, icon, config):
         super().__init__()
@@ -520,6 +557,7 @@ class MainWindow(QMainWindow):
 
     def job_started(self, job_id, op, files):
         row = ActivityRow(op, files)
+        row.cancel_requested.connect(lambda: self.cancel_requested.emit(job_id))
         self.rows[job_id] = row
         self.empty.hide()
         self.clear_btn.show()
@@ -534,6 +572,10 @@ class MainWindow(QMainWindow):
         anim.valueChanged.connect(effect.setOpacity)
         anim.finished.connect(lambda: row.setGraphicsEffect(None))
         anim.start()
+
+    def job_progress(self, job_id, value):
+        if job_id in self.rows:
+            self.rows[job_id].set_progress(value)
 
     def job_finished(self, job_id, op, outputs, errors):
         row = self.rows.get(job_id)

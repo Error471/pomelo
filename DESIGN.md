@@ -18,6 +18,10 @@ título 15–17 pt semibold, cuerpo 10 pt, secundario 9 pt, sobrelínea 8,5 pt e
 Radios: 20 (zona de soltar), 16 (popovers), 14 (tarjetas), 10–11 (controles), 7 (píldoras).
 Iconos vectoriales propios de trazo 1,8 en rejilla de 24 (pomelo/ui/icons.py). Sin emojis.
 
+## Actividad
+En marcha: barra de 3 px (accent sobre border_strong) y porcentaje en el subtítulo; sin dato, solo el indicador
+giratorio. El botón de cancelar está siempre visible. Cancelado usa text3, no danger: no es un error.
+
 ## Movimiento
 - Aparición de popovers y rueda: 180–200 ms, ease-out (OutCubic/OutQuint), desde escala 0,9–0,97.
 - Salidas más rápidas que entradas (150 ms).

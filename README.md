@@ -46,6 +46,13 @@ Otras formas de usarlo:
 
 FFmpeg ya viene incluido. Para Word, Excel y PowerPoint hace falta [LibreOffice](https://es.libreoffice.org/descarga/) instalado (gratis). Sin él, esas opciones se ven en gris.
 
+## Velocidad
+
+- Varios archivos se convierten a la vez.
+- MP4, MOV y MKV se copian sin recomprimir cuando el vídeo ya es H.264.
+- El resto del vídeo H.264 usa la tarjeta gráfica (NVIDIA, Intel o AMD) y, si no es compatible, el procesador. Se puede apagar en **Ajustes → Archivos**.
+- Cada tarea muestra su progreso, cuando se puede medir, y se puede cancelar sin dejar archivos a medias.
+
 ## Ejecutar desde el código
 
 Necesitas Python 3.11 o superior (marca *Add python.exe to PATH* al instalarlo).
@@ -63,6 +70,13 @@ build.bat
 ```
 
 Genera `dist\Pomelo\Pomelo.exe`. Puedes comprimir la carpeta `dist\Pomelo` y llevarla a otro PC.
+
+## Pruebas
+
+```bat
+cd tests
+..\.venv\Scripts\python -m unittest discover
+```
 
 ## Interfaz
 
@@ -86,6 +100,7 @@ pomelo/window.py        ventana principal
 pomelo/settings_dialog.py
 pomelo/ui/               tema, iconos, controles, selector y notificaciones
 pomelo/registry.py      modelo de operaciones
+pomelo/tasks.py         progreso, cancelación, turnos y nombres reservados
 pomelo/ops/             conversores: images, media, documents, archives, actions
 ```
 

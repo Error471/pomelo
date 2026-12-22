@@ -16,6 +16,7 @@ DEFAULTS = {
     "image_quality": 90,
     "pdf_dpi": 150,
     "csv_separator": ";",
+    "gpu_video": True,
     "notifications": True,
     "autostart": False,
 }

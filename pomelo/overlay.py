@@ -35,6 +35,7 @@ class Segment:
     start: float
     span: float
     hv: float = 0.0
+    missing: tuple = ()  # se consulta una vez al abrir, no en cada fotograma
     color: QColor = field(default_factory=QColor)
 
 
@@ -157,6 +158,7 @@ class WheelOverlay(QWidget):
         self.segments = []
         for op, geom in zip(ops, layout(len(ops))):
             seg = Segment(op, *geom)
+            seg.missing = tuple(op.missing())
             seg.color = theme.group_color(op.group, DARK)
             self.segments.append(seg)
 
@@ -203,7 +205,7 @@ class WheelOverlay(QWidget):
         if idx != self.hover:
             self.hover = idx
             self.update()
-        if idx is not None and self.segments[idx].op.available:
+        if idx is not None and not self.segments[idx].missing:
             e.setDropAction(Qt.DropAction.CopyAction)
             e.accept()
         else:
@@ -216,7 +218,7 @@ class WheelOverlay(QWidget):
     def dropEvent(self, e):
         idx = self.hit(e.position())
         files = list(self.files)
-        if idx is None or not self.segments[idx].op.available:
+        if idx is None or self.segments[idx].missing:
             e.ignore()
             self.dismiss()
             return
@@ -304,7 +306,7 @@ class WheelOverlay(QWidget):
     def _paint_segment(self, p, s: Segment, outer):
         c = self.center
         hv = s.hv
-        avail = s.op.available
+        avail = not s.missing
         col = QColor(s.color) if avail else QColor(90, 94, 104)
         is_outer = s.outer >= outer
         grow = 6 * hv if is_outer else 0
@@ -369,10 +371,10 @@ class WheelOverlay(QWidget):
 
         hovered = self.segments[self.hover] if self.hover is not None and self.hover < len(self.segments) else None
         if hovered:
-            col = hovered.color if hovered.op.available else W["text3"]
+            col = hovered.color if not hovered.missing else W["text3"]
             title = hovered.op.label
-            sub = "Suelta para aplicar" if hovered.op.available else f"Requiere {', '.join(hovered.op.missing())}"
-            icon_name = theme.group_icon(hovered.op.group) if hovered.op.available else "lock"
+            sub = "Suelta para aplicar" if not hovered.missing else f"Requiere {', '.join(hovered.missing)}"
+            icon_name = theme.group_icon(hovered.op.group) if not hovered.missing else "lock"
         else:
             col = theme.group_color(self.group, DARK)
             title = MODE_LABELS.get(self.mode, "")

@@ -1,32 +1,24 @@
 import io
-
-from PIL import Image, ImageOps, features
+from concurrent.futures import ThreadPoolExecutor
+from functools import lru_cache
 
 from ..registry import register
-from ..utils import all_ext, ext, stem, unique_path
+from ..tasks import WORKERS
+from ..utils import all_ext, ext, has_module, stem, unique_path
 
-try:
-    import pillow_heif
-    pillow_heif.register_heif_opener()
-    HAS_HEIF = True
-except Exception:
-    HAS_HEIF = False
+HAS_HEIF = has_module("pillow_heif")
+HAS_AVIF = True  # incluido en Pillow ≥ 11.2, la versión mínima de requirements.txt
 
 
-def _avif_supported() -> bool:
-    try:
-        if features.check("avif"):
-            return True
-    except Exception:
-        pass
-    try:
-        pillow_heif.register_avif_opener()
-        return True
-    except Exception:
-        return False
+@lru_cache(maxsize=1)
+def pil():
+    """Carga Pillow la primera vez que hace falta: al arrancar costaba casi un segundo."""
+    from PIL import Image, ImageOps
+    if HAS_HEIF:
+        import pillow_heif
+        pillow_heif.register_heif_opener()
+    return Image, ImageOps
 
-
-HAS_AVIF = _avif_supported()
 
 RASTER_IN = {"jpg", "jpeg", "jfif", "png", "webp", "bmp", "tif", "tiff", "gif", "ico"}
 if HAS_HEIF:
@@ -67,12 +59,13 @@ def _load_svg(path, min_side=1024):
     buf = QBuffer()
     buf.open(QIODevice.OpenModeFlag.WriteOnly)
     qimg.save(buf, "PNG")
-    return Image.open(io.BytesIO(bytes(buf.data())))
+    return pil()[0].open(io.BytesIO(bytes(buf.data())))
 
 
 def load(path):
     if ext(path) == "svg":
         return _load_svg(path)
+    Image, ImageOps = pil()
     img = Image.open(path)
     if getattr(img, "n_frames", 1) > 1:
         return img
@@ -86,7 +79,7 @@ def has_alpha(img) -> bool:
 def flatten(img, bg=(255, 255, 255)):
     if has_alpha(img):
         rgba = img.convert("RGBA")
-        base = Image.new("RGB", rgba.size, bg)
+        base = pil()[0].new("RGB", rgba.size, bg)
         base.paste(rgba, mask=rgba.getchannel("A"))
         return base
     return img if img.mode == "RGB" else img.convert("RGB")
@@ -116,8 +109,8 @@ def save(img, out, target, ctx, quality=None):
         kw.update(quality=q, optimize=True, progressive=True)
     elif target in ("webp", "avif", "heic"):
         kw["quality"] = q
-    elif target == "png":
-        kw["optimize"] = True
+        if target == "webp":
+            kw["method"] = 2  # tres veces más rápido que el normal (4) con el mismo peso
     elif target == "tiff":
         kw["compression"] = "tiff_lzw"
     elif target == "ico":
@@ -157,6 +150,7 @@ for _t, _label in TARGETS:
     _same = {k for k, v in CANON.items() if v == _t} | {_t}
     register(
         id=f"img.{_t}", label=_label, mode="convert", group="image",
+        slot="image" if _t in ("avif", "heic") else "light",
         accepts=lambda files, s=_same: is_images(files) and not all(ext(f) in s for f in files),
         func=lambda src, ctx, t=_t: convert(src, t, ctx),
     )
@@ -170,7 +164,7 @@ def compress(src, ctx):
     if target == "png":
         if getattr(img, "n_frames", 1) > 1:
             img.seek(0)
-        img = img.convert("RGBA").quantize(256, method=Image.Quantize.FASTOCTREE)
+        img = img.convert("RGBA").quantize(256, method=pil()[0].Quantize.FASTOCTREE)
     out = ctx.out(src, target, " (comprimida)")
     return save(img, out, target, ctx, quality=60)
 
@@ -181,7 +175,7 @@ def resize_half(src, ctx):
     if getattr(img, "n_frames", 1) > 1:
         img.seek(0)
         img = img.convert("RGBA")
-    img = img.resize((max(1, img.width // 2), max(1, img.height // 2)), Image.Resampling.LANCZOS)
+    img = img.resize((max(1, img.width // 2), max(1, img.height // 2)), pil()[0].Resampling.LANCZOS)
     return save(img, ctx.out(src, target, " (50%)"), target, ctx)
 
 
@@ -204,7 +198,11 @@ def strip_metadata(src, ctx):
 
 def images_to_pdf(files, ctx):
     files = sorted(files, key=lambda f: f.name.lower())
-    pages = [flatten(load(f)) for f in files]
+    pages = []
+    with ThreadPoolExecutor(WORKERS) as pool:
+        for i, page in enumerate(pool.map(lambda f: flatten(load(f)), files), 1):
+            pages.append(page)
+            ctx.progress(0.7 * i / len(files))
     name = stem(files[0]) if len(files) == 1 else f"{stem(files[0])} + {len(files) - 1}"
     out = unique_path(ctx.folder_for(files[0]) / f"{name}.pdf")
     pages[0].save(out, "PDF", save_all=True, append_images=pages[1:], resolution=150)

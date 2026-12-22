@@ -122,8 +122,8 @@ class SettingsDialog(QDialog):
         super().__init__(parent)
         self.setWindowTitle("Ajustes · Pomelo")
         self.config = config
-        self.resize(800, 580)
-        self.setMinimumSize(720, 520)
+        self.resize(800, 650)
+        self.setMinimumSize(720, 620)
 
         root = QHBoxLayout(self)
         root.setContentsMargins(0, 0, 0, 0)
@@ -263,6 +263,9 @@ class SettingsDialog(QDialog):
         sep = Segmented([(";", "Punto y coma"), (",", "Coma")], self.config.get("csv_separator", ";"))
         sep.changed.connect(lambda v: self._set("csv_separator", v))
 
+        gpu = Toggle(self.config.get("gpu_video", True))
+        gpu.toggled.connect(lambda v: self._set("gpu_video", v))
+
         return page("Archivos", "Los archivos nuevos nunca sobrescriben a los existentes.",
                     "Destino",
                     Section([Row("Carpeta de salida", "Si no eliges ninguna, se usa la del archivo original.",
@@ -270,6 +273,8 @@ class SettingsDialog(QDialog):
                     "Calidad",
                     Section([Row("Calidad de imagen", "JPG, WebP, AVIF y HEIC. Más alto = más peso.", q_box),
                              Row("PDF → imagen", "Resolución en puntos por pulgada.", dpi),
+                             Row("Vídeo con la tarjeta gráfica", "Mucho más rápido. Apágalo para comprimir "
+                                 "mejor, más despacio.", gpu),
                              Row("Separador CSV", "Punto y coma abre directamente en Excel en español.", sep)]))
 
     def _components(self):

@@ -23,18 +23,25 @@ def _inside(base: Path, target: Path) -> bool:
         return False
 
 
-def extract(src, dest: Path):
+def _checked(ctx, member):
+    ctx.task.check()  # permite cancelar entre un archivo y el siguiente
+    return member
+
+
+def extract(src, dest: Path, ctx):
     e = ext(src)
     if e == "zip":
         with zipfile.ZipFile(src) as z:
             for name in z.namelist():
                 if not _inside(dest, dest / name):
                     raise RuntimeError(f"Ruta insegura en el ZIP: {name}")
-            z.extractall(dest)
+            for name in z.namelist():
+                ctx.task.check()
+                z.extract(name, dest)
     elif e in TAR_MODES:
         with tarfile.open(src, TAR_MODES[e]) as t:
             try:
-                t.extractall(dest, filter="data")
+                t.extractall(dest, filter=lambda m, path: _checked(ctx, tarfile.data_filter(m, path)))
             except TypeError:
                 for m in t.getmembers():
                     if not _inside(dest, dest / m.name) or m.issym() or m.islnk():
@@ -58,7 +65,7 @@ def extract_here(src, ctx):
     dest = unique_path(ctx.folder_for(src) / stem(src), is_dir=True)
     dest.mkdir(parents=True)
     try:
-        extract(src, dest)
+        extract(src, dest, ctx)
     except Exception:
         shutil.rmtree(dest, ignore_errors=True)
         raise
@@ -80,16 +87,17 @@ def _walk(items):
             yield item, item.name
 
 
-def pack(items, out: Path, fmt: str):
+def pack(items, out: Path, fmt: str, ctx):
     if fmt == "zip":
         with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
             for path, arc in _walk(items):
+                ctx.task.check()
                 if path.is_file():
                     z.write(path, arc)
     elif fmt == "tar.gz":
         with tarfile.open(out, "w:gz") as t:
             for item in items:
-                t.add(item, arcname=Path(item).name)
+                t.add(item, arcname=Path(item).name, filter=lambda m: _checked(ctx, m))
     elif fmt == "7z":
         import py7zr
         with py7zr.SevenZipFile(out, "w") as z:
@@ -104,8 +112,8 @@ def pack(items, out: Path, fmt: str):
 
 def repack(src, ctx, fmt):
     with tempfile.TemporaryDirectory() as tmp:
-        extract(src, Path(tmp))
-        return pack(sorted(Path(tmp).iterdir()), ctx.out(src, fmt), fmt)
+        extract(src, Path(tmp), ctx)
+        return pack(sorted(Path(tmp).iterdir()), ctx.out(src, fmt), fmt, ctx)
 
 
 def pack_items(files, ctx, fmt):
@@ -115,7 +123,7 @@ def pack_items(files, ctx, fmt):
     else:
         name = files[0].parent.name or "Archivos"
     out = unique_path(ctx.folder_for(files[0]) / f"{name}.{fmt}")
-    return pack(files, out, fmt)
+    return pack(files, out, fmt, ctx)
 
 
 # --- Registro ---

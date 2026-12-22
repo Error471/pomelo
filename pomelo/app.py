@@ -1,4 +1,5 @@
 import getpass
+import threading
 from pathlib import Path
 
 from PySide6.QtCore import QObject, QPoint, QTimer
@@ -8,7 +9,9 @@ from PySide6.QtWidgets import QApplication, QMenu, QSystemTrayIcon
 
 from . import APP_NAME, config as cfgmod, registry
 from .jobs import JobManager
+from .tasks import CANCELLED
 from .overlay import WheelOverlay
+from .ops import images
 from .settings_dialog import PAGES, SettingsDialog
 from .trigger import DragTrigger
 from .ui import icons, theme
@@ -63,7 +66,9 @@ class PomeloApp(QObject):
         self.window.settings_requested.connect(self.open_settings)
         self.window.picker_requested.connect(self.show_picker)
         self.jobs.started.connect(self.window.job_started)
+        self.jobs.progress.connect(self.window.job_progress)
         self.jobs.done.connect(self.window.job_finished)
+        self.window.cancel_requested.connect(self.jobs.cancel)
         self.jobs.busy_changed.connect(self.window.set_busy)
         self.jobs.busy_changed.connect(self._on_busy)
 
@@ -77,6 +82,8 @@ class PomeloApp(QObject):
 
         self._build_tray()
         self._start_server()
+        # Los motores de imagen se cargan con la app ya visible, para que la primera conversión no espere
+        QTimer.singleShot(1500, lambda: threading.Thread(target=images.pil, daemon=True).start())
 
         if files:
             QTimer.singleShot(200, lambda: self.handle_files(files))
@@ -197,7 +204,7 @@ class PomeloApp(QObject):
         self.tray.setToolTip(f"{APP_NAME} · procesando {n} tarea(s)…" if n else APP_NAME)
 
     def _on_done(self, _job_id, op, outputs, errors):
-        if not self.config.get("notifications", True):
+        if not self.config.get("notifications", True) or any(msg == CANCELLED for _, msg in errors):
             return
         if errors:
             src, msg = errors[0]

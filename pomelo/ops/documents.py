@@ -4,7 +4,6 @@ import io
 import re
 import shutil
 import tempfile
-import threading
 from pathlib import Path
 
 from ..registry import register
@@ -16,8 +15,6 @@ HTML_IN = {"html", "htm"}
 SHEET_IN = {"xlsx", "xlsm", "xls", "ods", "csv", "tsv"}
 SLIDE_IN = {"ppt", "pptx", "odp", "pps", "ppsx"}
 SUB_IN = {"srt", "vtt"}
-
-_LO_LOCK = threading.Lock()
 
 
 def _fitz():
@@ -50,13 +47,13 @@ def lo_convert(src, target, ctx, filt=None, infilter=None, dest=None):
     if not exe:
         raise RuntimeError("Necesitas LibreOffice instalado")
     profile = Path(tempfile.gettempdir()) / "pomelo-lo-profile"
-    with _LO_LOCK, tempfile.TemporaryDirectory() as tmp:
+    with ctx.slot("office"), tempfile.TemporaryDirectory() as tmp:
         cmd = [exe, f"-env:UserInstallation={profile.as_uri()}", "--headless", "--norestore",
                "--convert-to", f"{target}:{filt}" if filt else target, "--outdir", tmp]
         if infilter:
             cmd.append(f"--infilter={infilter}")
         cmd.append(str(src))
-        run_cmd(cmd)
+        run_cmd(cmd, ctx)
         produced = [p for p in Path(tmp).iterdir() if p.is_file()]
         if not produced:
             raise RuntimeError("LibreOffice no generó ningún archivo")
@@ -71,7 +68,7 @@ WORD_TARGETS = [("pdf", "PDF", None), ("docx", "DOCX", "MS Word 2007 XML"), ("od
                 ("rtf", "RTF", None), ("txt", "TXT", "Text (encoded):UTF8"), ("html", "HTML", None)]
 
 for _t, _label, _filt in WORD_TARGETS:
-    register(id=f"doc.{_t}", label=_label, mode="convert", group="doc", requires=("libreoffice",),
+    register(id=f"doc.{_t}", label=_label, mode="convert", group="doc", requires=("libreoffice",), slot=None,
              accepts=lambda f, t=_t: all_ext(f, WORD_IN) and not_all(f, {t}),
              func=lambda src, ctx, t=_t, fl=_filt: lo_convert(src, t, ctx, fl))
 
@@ -197,7 +194,7 @@ register(id="text.docx", label="DOCX", mode="convert", group="doc", requires=("p
          accepts=lambda f: all_ext(f, TEXT_IN), func=text_to_docx)
 register(id="html.txt", label="TXT", mode="convert", group="doc", main_thread=True,
          accepts=lambda f: all_ext(f, HTML_IN), func=html_to_txt)
-register(id="html.docx", label="DOCX", mode="convert", group="doc", requires=("libreoffice",),
+register(id="html.docx", label="DOCX", mode="convert", group="doc", requires=("libreoffice",), slot=None,
          accepts=lambda f: all_ext(f, HTML_IN),
          func=lambda src, ctx: lo_convert(src, "docx", ctx, "MS Word 2007 XML", "HTML (StarWriter)"))
 
@@ -218,6 +215,7 @@ def pdf_to_images(pdf, ctx, fmt, name_src=None):
         width = len(str(doc.page_count))
         for i, page in enumerate(doc, 1):
             page.get_pixmap(dpi=dpi).save(folder / f"{stem(name_src)} - {i:0{width}d}.{fmt}")
+            ctx.progress(i / doc.page_count)
         return folder
 
 
@@ -250,25 +248,26 @@ def pdf_to_pptx(src, ctx):
         first = doc[0].rect
         prs.slide_width, prs.slide_height = Emu(int(first.width * 12700)), Emu(int(first.height * 12700))
         blank = prs.slide_layouts[6]
-        for page in doc:
+        for i, page in enumerate(doc, 1):
             stream = io.BytesIO(page.get_pixmap(dpi=150).tobytes("png"))
             slide = prs.slides.add_slide(blank)
             slide.shapes.add_picture(stream, 0, 0, prs.slide_width, prs.slide_height)
+            ctx.progress(0.95 * i / doc.page_count)
     out = ctx.out(src, "pptx")
     prs.save(out)
     return out
 
 
 _pdf = lambda f: all_ext(f, {"pdf"})  # noqa: E731
-register(id="pdf.png", label="PNG", mode="convert", group="image", requires=("py:fitz",),
+register(id="pdf.png", slot="pdf", label="PNG", mode="convert", group="image", requires=("py:fitz",),
          accepts=_pdf, func=lambda s, c: pdf_to_images(s, c, "png"))
-register(id="pdf.jpg", label="JPG", mode="convert", group="image", requires=("py:fitz",),
+register(id="pdf.jpg", slot="pdf", label="JPG", mode="convert", group="image", requires=("py:fitz",),
          accepts=_pdf, func=lambda s, c: pdf_to_images(s, c, "jpg"))
-register(id="pdf.docx", label="DOCX", mode="convert", group="doc", requires=("py:pdf2docx",),
+register(id="pdf.docx", slot="pdf", label="DOCX", mode="convert", group="doc", requires=("py:pdf2docx",),
          accepts=_pdf, func=pdf_to_docx)
-register(id="pdf.pptx", label="PPTX", mode="convert", group="slides", requires=("py:fitz", "py:pptx"),
+register(id="pdf.pptx", slot="pdf", label="PPTX", mode="convert", group="slides", requires=("py:fitz", "py:pptx"),
          accepts=_pdf, func=pdf_to_pptx)
-register(id="pdf.txt", label="TXT", mode="convert", group="doc", requires=("py:fitz",),
+register(id="pdf.txt", slot="pdf", label="TXT", mode="convert", group="doc", requires=("py:fitz",),
          accepts=_pdf, func=pdf_to_txt)
 
 
@@ -277,9 +276,10 @@ def merge_pdfs(files, ctx):
     files = sorted(files, key=lambda f: f.name.lower())
     out = unique_path(ctx.folder_for(files[0]) / f"{stem(files[0])} (unido).pdf")
     with fitz.open() as merged:
-        for f in files:
+        for i, f in enumerate(files, 1):
             with fitz.open(f) as part:
                 merged.insert_pdf(part)
+            ctx.progress(0.8 * i / len(files))
         merged.save(out, garbage=3, deflate=True)
     return out
 
@@ -294,6 +294,7 @@ def split_pdf(src, ctx):
             with fitz.open() as single:
                 single.insert_pdf(doc, from_page=i, to_page=i)
                 single.save(folder / f"{stem(src)} - {i + 1:0{width}d}.pdf")
+            ctx.progress((i + 1) / doc.page_count)
     return folder
 
 
@@ -320,13 +321,13 @@ def rotate_pdf(src, ctx):
     return out
 
 
-register(id="pdf.merge", label="Unir PDFs", mode="tools", group="pdf", requires=("py:fitz",), per_file=False,
+register(id="pdf.merge", slot="pdf", label="Unir PDFs", mode="tools", group="pdf", requires=("py:fitz",), per_file=False,
          accepts=lambda f: _pdf(f) and len(f) > 1, func=merge_pdfs)
-register(id="pdf.split", label="Dividir páginas", mode="tools", group="pdf", requires=("py:fitz",),
+register(id="pdf.split", slot="pdf", label="Dividir páginas", mode="tools", group="pdf", requires=("py:fitz",),
          accepts=_pdf, func=split_pdf)
-register(id="pdf.compress", label="Comprimir PDF", mode="tools", group="pdf", requires=("py:fitz",),
+register(id="pdf.compress", slot="pdf", label="Comprimir PDF", mode="tools", group="pdf", requires=("py:fitz",),
          accepts=_pdf, func=compress_pdf)
-register(id="pdf.rotate", label="Rotar 90°", mode="tools", group="pdf", requires=("py:fitz",),
+register(id="pdf.rotate", slot="pdf", label="Rotar 90°", mode="tools", group="pdf", requires=("py:fitz",),
          accepts=_pdf, func=rotate_pdf)
 
 
@@ -379,8 +380,7 @@ def _read_xlsx(openpyxl, path):
 
 def write_xlsx(sheets, out):
     from openpyxl import Workbook
-    wb = Workbook()
-    wb.remove(wb.active)
+    wb = Workbook(write_only=True)
     for title, rows in sheets:
         ws = wb.create_sheet(re.sub(r"[\[\]:*?/\\]", "_", str(title))[:31] or "Hoja")
         for row in rows:
@@ -423,9 +423,9 @@ register(id="sheet.csv", label="CSV", mode="convert", group="sheet", requires=("
          accepts=lambda f: _sheet(f, {"csv"}), func=lambda s, c: sheet_to_delimited(s, c, "csv"))
 register(id="sheet.tsv", label="TSV", mode="convert", group="sheet", requires=("py:openpyxl",),
          accepts=lambda f: _sheet(f, {"tsv"}), func=lambda s, c: sheet_to_delimited(s, c, "tsv"))
-register(id="sheet.ods", label="ODS", mode="convert", group="sheet", requires=("libreoffice",),
+register(id="sheet.ods", label="ODS", mode="convert", group="sheet", requires=("libreoffice",), slot=None,
          accepts=lambda f: _sheet(f, {"ods"}), func=lambda s, c: sheet_via_lo(s, c, "ods"))
-register(id="sheet.pdf", label="PDF", mode="convert", group="pdf", requires=("libreoffice",),
+register(id="sheet.pdf", label="PDF", mode="convert", group="pdf", requires=("libreoffice",), slot=None,
          accepts=lambda f: all_ext(f, SHEET_IN), func=lambda s, c: sheet_via_lo(s, c, "pdf"))
 
 
@@ -434,16 +434,17 @@ register(id="sheet.pdf", label="PDF", mode="convert", group="pdf", requires=("li
 def slides_to_images(src, ctx, fmt):
     with tempfile.TemporaryDirectory() as tmp:
         pdf = lo_convert(src, "pdf", ctx, dest=Path(tmp) / "slides.pdf")
-        return pdf_to_images(pdf, ctx, fmt, name_src=src)
+        with ctx.slot("pdf"):
+            return pdf_to_images(pdf, ctx, fmt, name_src=src)
 
 
 for _t, _label in (("pdf", "PDF"), ("pptx", "PPTX"), ("odp", "ODP")):
     register(id=f"slides.{_t}", label=_label, mode="convert", group="pdf" if _t == "pdf" else "slides",
-             requires=("libreoffice",), accepts=lambda f, t=_t: all_ext(f, SLIDE_IN) and not_all(f, {t}),
+             requires=("libreoffice",), slot=None, accepts=lambda f, t=_t: all_ext(f, SLIDE_IN) and not_all(f, {t}),
              func=lambda s, c, t=_t: lo_convert(s, t, c))
 for _t in ("png", "jpg"):
     register(id=f"slides.{_t}", label=_t.upper(), mode="convert", group="image",
-             requires=("libreoffice", "py:fitz"), accepts=lambda f: all_ext(f, SLIDE_IN),
+             requires=("libreoffice", "py:fitz"), slot=None, accepts=lambda f: all_ext(f, SLIDE_IN),
              func=lambda s, c, t=_t: slides_to_images(s, c, t))
 
 
